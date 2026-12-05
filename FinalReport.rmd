@@ -88,9 +88,10 @@ We have a significantly low p-value of 2.2e-16 which is less than 0.05 which mea
 ```{r}
 fisherXY(GSS$cappun,GSS$race,confL=0.05) 
 ```
-`The fisher test showed us what races attitudes were towards capital punishment. They still kept a p-value below 0.05 which means we reject. 
+`The fisher test showed us what races attitudes were towards capital punishment. They still kept a p-value below 0.05 which means we reject.
+
 # Discussion and Conclusion
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
 
-
+We were trying to identify if race is independent of attitude towards capital punishment. In order to do so we ran multiple tests in order to conclude whether or not its true. With a significantly low p-value way under 0.05 amongst all test we are lead to reject the null hypothesis. We have sufficient evidence to support that capital punishment attitude is not independent of race.  
