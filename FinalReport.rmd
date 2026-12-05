@@ -39,12 +39,17 @@ capital punishment is categorical
 <!--Divide this section into two sub-sections:  One for your descriptive  results and one for your inferential results.!-->
 
 ## Descriptive Results
-
+`
 ### Graphical Descriptive Results
 
 <!--Graphical results here.  Make sure to show your code.  Provide appropriate labels for axes, giving units if possible, and provide a good title for the graph, too.  Use the graphical results to describe the patterns if any that exist in the data as focused toward the research question. Bottom line is to explain the features of the graph that are relevant to conforming or departing to what is expected by your null hypothesis !-->
 
+```{r}
+barchartGC(~cappun + race,data=mydata)
+barchartGC(~cappun + race,data=mydata, type="percent")
 
+```
+This barchart is displaying that in terms of race for majority white people are the most opinionated towards capital punishment whether that be both being in favor of it and as well as oppposing. 
 
 ## Now with The Most data (fewer variables gives more data points)
 
@@ -54,8 +59,13 @@ capital punishment is categorical
 
 <!--Numerical results go here. Use the numerical results to describe the patterns if any that exist in the data as focused toward the research question!-->
 
+```{r}
+table1 <- xtabs(~cappun + race, data=mydata)
+rowPerc(table1)
+colPerc(table1)
+```
 
-
+There is a higher percent of white people that favor capital punishment over those who go against it overall. 65.1% of white people favored it while 34.9% oppose it. On the other hand there is a higher rate or black people who oppose it overall compared. 
 
 ## Now with More data
 
@@ -65,12 +75,22 @@ capital punishment is categorical
 
 <!--State hypothesis clearly.  Make sure your discussion of the inferential test covers all the aspects that the test output produces, such as test statistic, p-value etc.  Make a decision about the null hypothesis, explain the assumptions on which the selected test/procedure was based, and why the chosen procedure satisfys the assumptions and is appropriate to answer the research question!-->
 
+```{r}
+chisq.test(table1)
+chisqtestGC(table1)
+fisher.test(table1)
+```
 `
-
+We have a significantly low p-value of 2.2e-16 which is less than 0.05 which means we will have to reject the null hypothesis. We have enough evidence to conclude that there is correlation between an individual's attitude towards capital punishment and their race.
 
 ## More data version
 
-
+```{r}
+fisherXY(GSS$cappun,GSS$race,confL=0.05) 
+```
+`The fisher test showed us what races attitudes were towards capital punishment. They still kept a p-value below 0.05 which means we reject. 
 # Discussion and Conclusion
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
+
+
